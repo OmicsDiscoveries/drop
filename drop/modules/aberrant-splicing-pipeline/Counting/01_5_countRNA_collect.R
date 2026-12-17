@@ -52,6 +52,12 @@ nonSplitCounts_se <- SummarizedExperiment(
 fds <- addCountsToFraserDataSet(fds=fds, splitCounts=splitCounts_se,
                                 nonSplitCounts=nonSplitCounts_se)
 
+# K filter using minimum count of 3 in at least one sample
+# removing lowly expressed junctions / noise across the cohort
+maxCount <- rowMaxs(assay(fds, "rawCountsJ"))
+fds <- fds[maxCount >= 3,]
+message(date(), ": ", dataset, " junctions kept after K filter: ", nrow(fds), "/", length(maxCount))
+
 # Save final FRASER object 
 fds <- saveFraserDataSet(fds)
 

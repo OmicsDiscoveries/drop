@@ -16,6 +16,8 @@
 #'  threads: 3
 #'  resources:
 #'    - mem_mb: 3000
+#'    - counting: '`sm 5`'
+#'    - storage: '`sm 80`'
 #'  type: script
 #'---
 

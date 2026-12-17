@@ -14,9 +14,10 @@
 #'   - done_sample_splitCounts: '`sm cfg.getProcessedDataDir() + 
 #'                "/aberrant_splicing/datasets/cache/raw-local-{dataset}"
 #'                +"/sample_tmp/splitCounts/sample_{sample_id}.done"`'
-#'  threads: 3
+#'  threads: 4
 #'  resources:
 #'    - mem_mb: 3000
+#'    - counting: '`sm 40`'
 #'  type: script
 #'---
 

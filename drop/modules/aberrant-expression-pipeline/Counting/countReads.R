@@ -16,6 +16,7 @@
 #'  threads: 6
 #'  resources:
 #'    - mem_mb: '`sm lambda wildcards, threads, attempt: threads * 2000 + 10000 * attempt`'
+#'    - counting: '`sm 25`'
 #'---
 
 
