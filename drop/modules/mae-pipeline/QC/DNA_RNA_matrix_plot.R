@@ -37,7 +37,8 @@ sa[, ANNOTATED_MATCH := TRUE]
 
 #' ### DNA - RNA matching values distribution
 qc_mat <- readRDS(snakemake@input$mat_qc)
-melt_mat <- as.data.table(reshape2::melt(qc_mat))
+# to ensure that numeric looking IDs are not translated into numbers (e.g. 21E0921 -> Inf)
+melt_mat <- as.data.table(reshape2::melt(qc_mat, as.is = TRUE))
 colnames(melt_mat)[1:2] <- c('DNA_ID', 'RNA_ID')
 melt_mat[, RNA_ID := as.character(RNA_ID)]
 melt_mat[, DNA_ID := as.character(DNA_ID)]
