@@ -129,7 +129,10 @@ def setFiles(projectDir=None):
     # hidden files
     copy_tree(str(wbuildPath), str(projectPaths["projectDir"] / ".wBuild"))
     copy_tree(str(repoPaths["modules"] / "helpers"), str(projectPaths["dropDir"] / "helpers"))
-    # TODO: put version info there
+    
+    # write version file for update check
+    version_file = projectPaths["dropDir"] / ".version"
+    version_file.write_text(drop.__version__)
 
     # copy Scripts and pipelines
     copy2(repoPaths["template"] / "Snakefile", projectPaths["projectDir"] / "Snakefile")

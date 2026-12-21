@@ -24,6 +24,10 @@ dataset    <- snakemake@wildcards$dataset
 workingDir <- snakemake@params$workingDir
 params <- snakemake@config$aberrantSplicing
 
+# optimize DelayedArray and HDF5 settings for performance
+DelayedArray::setAutoBlockSize(4e9)
+HDF5Array::setHDF5DumpCompressionLevel(2L)
+
 register(MulticoreParam(snakemake@threads))
 # Limit number of threads for DelayedArray operations
 setAutoBPPARAM(MulticoreParam(snakemake@threads))
